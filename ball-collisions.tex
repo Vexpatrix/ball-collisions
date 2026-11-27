@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{accent}{RGB}{36,71,93}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Hard-ball collisions beyond a single packing},pdfauthor={Daniel Duncan}}
+\setlength{\parskip}{0.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\MaxCol}{\operatorname{MaxCol}}
+\newcommand{\state}[1]{\texttt{#1}}
+\title{\textcolor{accent}{Hard-ball collisions beyond a single packing}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed packing of four equal balls, the tangent cone allows at most seven reflections, even if the approaching contacts are fired in any order. Four moving disks can collide ten times. Inversions for chains and positive subset sums for stars give the upper bound. A change in velocity invisible to the contact normals adds at least $2\lfloor n/4\rfloor$ collisions to Qiu's planar construction for every $n\ge4$. An $m$-leaf star attains $2^m-1$ reflections in its least possible dimension $m-1$ among stars with pairwise nonpositive leaf dot products. Moving trajectories reach at least $2^{n-1}+1$ in dimension $n-2$ for every $n\ge4$. Interval replay gives nineteen collisions for five balls and fifty-two for seven in three dimensions.
+\end{abstract}
+\noindent\textbf{Keywords.} Hard balls, pinned billiards, tangent cones, elastic collisions.
+
+\section{Introduction}
+
+Place four equal disks on a plane and ask how many times they can collide. One way to get a long sequence is to send them through a small neighbourhood of a packing. The wall for each touching pair can then be replaced by its tangent plane. The resulting billiard is simpler, and a finite regular path in it can be realized by the disks \cite[Lemma~2.2]{burago-ivanov}. Burago and Ivanov used this method to give an exponential lower bound in three dimensions. Qiu found an exponential construction in the plane \cite{qiu}, improving the order of growth of the earlier cubic construction \cite{burdzy-duarte}.
+
+For four balls a single packing gives up at seven. This upper bound holds in every dimension and even when the order is free to choose among the approaching contacts. The same proof gives a sharp bound of $\binom n2$ for any pinned contact chain of $n$ balls. Four moving disks reach nine by an analytic construction and ten from a short list of initial coordinates. The maximum for four moving balls remains open. For three balls, the chain bound and the positive triangle weights give at most three at one packing. Moving balls reach four in dimension two and above \cite{murphy}.
+
+The velocity change that gets from seven to nine works for Qiu's whole family. It is perpendicular to every contact normal, so it leaves the sequence near the packing in place. On either side of that sequence, the disks have room to meet new partners. Burago and Ivanov give \(2^m-1\) reflections for an \(m\)-leaf star in \(m\) dimensions \cite[Theorem~2.4]{burago-ivanov}. Adding the final leaf in the span of the others saves a dimension. The five-ball example already fits in ordinary space. The larger finite counts obtained by interval replay are collected in Appendix~\ref{sec:verification}.
+
+\newpage
+\section{The limit at one packing}\label{sec:limit}
+
+All balls have unit mass and radius one. For a packing with centres $q_i$, write $E$ for the pairs at distance two. For $e=ij\in E$, set $u_e=(q_j-q_i)/2$ and put $a_e=(-u_e,u_e)$ in slots $i,j$ of configuration space, with zeros elsewhere. The tangent cone consists of the displacements $x$ with $a_e\cdot x\ge0$ for every $e$. With velocity $V$, put $c_e=a_e\cdot V$. Reflection at $e$ requires $c_e<0$ and sends $V$ to $V-c_ea_e$, since $\|a_e\|^2=2$.
+
+Thus firing $e$ negates $c_e$ and adds $\mu w_{ef}$ to each other rate $c_f$, where $\mu=-c_e>0$ and $w_{ef}=a_e\cdot a_f$. For disjoint contacts the weight is zero. At a common ball the two nonzero entries are the negatives of the two unit rays pointing towards its neighbours, so the weight is the cosine of their angle. It lies in $[-1,1/2]$ because the neighbours are at least two apart. The pinned-ball model permits any order satisfying the rate test \cite{pinned,bdpinned}. A timed cone path gives one such order.
+
+\begin{theorem}\label{thm:pinned}
+Over all packings of four equal balls in $\R^d$, $d\ge2$, the maximum number of pinned firings is seven. The same maximum holds for regular timed paths in a single tangent cone. For a contact chain of $n$ equal balls in any dimension, the sharp bound in both models is $\binom n2$.
+\end{theorem}
+
+\begin{lemma}\label{lem:chain}
+Suppose $m$ rates can be put in an order in which consecutive weights are at least $-1$ and all other weights are nonnegative. At most $\binom{m+1}{2}$ firings are possible. Increases in any of the rates between firings preserve the bound.
+\end{lemma}
+\begin{proof}
+Write $c_i=x_{i+1}-x_i$ for $m+1$ real numbers $x_i$ and count strict inversions of the list. At a firing of $i$, first exchange $x_i$ and $x_{i+1}$. This removes one inversion, negates $c_i$, and subtracts $\mu=-c_i$ from each neighbouring rate. All differences between the true update and this exchange are nonnegative increments of the rates. Increasing $c_j$ alone amounts to increasing $x_{j+1},\ldots,x_{m+1}$ by the same amount. This can only remove inversions. Each firing therefore removes at least one.
+\end{proof}
+
+One can split the rates into components by joining pairs with negative weight. A firing in another component only increases rates in the component under consideration. In particular, an isolated contact fires at most once, and a two-contact component fires at most three times.
+
+\begin{lemma}\label{lem:star}
+In a star with $m$ leaves whose directions have pairwise nonpositive dot products, at most $2^m-1$ firings are possible.
+\end{lemma}
+\begin{proof}
+Let $A$ have entries $-w_{ij}$ off the diagonal and zero on the diagonal. The Gram matrix of the unit leaf rays is $I-A$, so $I-A$ is positive semidefinite. Choose $v>0$ with $Av\le v$. Set $v_i=1$ at an isolated vertex. On each other connected block of $A$, maximize the quadratic form on the unit sphere and take absolute values. This gives a nonnegative eigenvector for the largest eigenvalue. A zero entry would force zeros at all its neighbours, so the vector is positive. Its eigenvalue is at most one.
+
+Put $p_i=-v_i c_i$ and count the subsets with positive $p$-sum. When $i$ fires with $p_i=\alpha>0$, its value becomes $-\alpha$ and the other entries receive nonnegative increments totalling $\alpha(Av)_i/v_i\le\alpha$. Pair each subset omitting $i$ with the same subset augmented by $i$. Their old sums are $x,x+\alpha$. If the former subset receives $\delta\in[0,\alpha]$, the new sums in increasing order are $x+\delta-\alpha,x+\delta$. Neither exceeds the corresponding old sum. The pair formed by the empty set and $\{i\}$ loses one positive sum. Thus each firing removes at least one of the $2^m-1$ possible positive sums.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pinned}]
+A contact chain satisfies Lemma~\ref{lem:chain}. A straight chain attains the bound in the timed model. Give it strictly decreasing scalar velocities in order along the line and choose generic positive gaps in the cone. Let the lines of motion cross and exchange their labels at each crossing. Each pair crosses once, at a distinct time, giving $\binom n2$ adjacent collisions.
+
+A disconnected contact graph on four balls contributes at most three (two disjoint edges contribute at most two). A three-ball component is a chain or a triangle, and all interacting weights in a triangle are positive. For connected graphs, there are six cases.
+
+\begin{itemize}
+\item The path gives at most six by Lemma~\ref{lem:chain}. For the three-leaf star, use Lemma~\ref{lem:star} if all weights are nonpositive. Otherwise its negative graph is a path or a subgraph of a path, so Lemma~\ref{lem:chain} gives at most six.
+\item In a four-cycle $ABCD$, opposite corner weights are equal. The two values are $1-|AC|^2/8$ and $1-|BD|^2/8$. Their sum is nonnegative since
+\[
+ |AC|^2+|BD|^2=16-|A+C-B-D|^2,
+\]
+where letters also denote the centres. The negative interactions therefore form a matching on the four contacts, giving at most six firings.
+\item For a triangle with a pendant edge, the pendant can have negative weights only with the two triangle edges at its attachment. Apply Lemma~\ref{lem:chain} to these three contacts in order with the pendant in the middle. The fourth contact fires at most once, giving at most seven.
+\item For two triangles sharing an edge, only the two wing contacts at each end of that edge can interact negatively. These two pairs and the shared contact contribute at most $3+3+1$. In the complete graph all incident weights are $1/2$, so each of the six contacts fires at most once.
+\end{itemize}
+
+Qiu's planar three-leaf star attains seven in a regular timed cone path \cite[Example~1 and \S4]{qiu}. Embedding the path in $\R^d$ proves sharpness for every $d\ge2$.
+\end{proof}
+
+\section{Collisions on either side of the packing}\label{sec:outside}
+
+Write $\MaxCol(n,d)$ for the maximum number of transverse binary collisions at distinct times for $n$ freely moving equal balls in $\R^d$. Let $N_m$ be the number of reflections in Qiu's planar cone construction with $m$ contacts \cite[\S2]{qiu}.
+
+\begin{theorem}\label{thm:extension}
+For every $n\ge4$,
+\[
+ \MaxCol(n,2)\ \ge\ N_{n-1}+2\lfloor n/4\rfloor.
+\]
+In particular, four moving disks reach at least nine collisions.
+\end{theorem}
+
+Set $S=\operatorname{span}\{a_e:e\in E\}$. The cone splits into the cone in $S$ and the factor $S^\perp$ \cite[\S1]{qiu}.\footnote{In rigidity terminology, a velocity in $S^\perp$ is an infinitesimal flex.} Adding a constant $U\in S^\perp$ to the velocity leaves the entire cone word fixed. For a tree, one may prescribe each velocity difference of $U$ independently perpendicular to its edge. Choose $U$ at a root and sum the prescribed differences along paths from that root.
+
+\begin{lemma}\label{lem:overlap}
+Suppose a regular cone segment at $q$ has $N$ reflections. In free flight from $(q,U)$ with $U\in S^\perp$, suppose $k_+$ disjoint pairs would strictly overlap at positive times and $k_-$ disjoint pairs would strictly overlap at negative times. Strict overlap means centre distance less than two. Then a regular moving-ball trajectory has at least $N+\lceil k_+/2\rceil+\lceil k_-/2\rceil$ collisions.
+\end{lemma}
+
+\begin{proof}
+Take interior endpoints on the flights before the first reflection and after the last. Let $V_{\rm in}$ and $V_{\rm out}$ be their original velocities. Add $LU$ and test free flight from $q$ with the new endpoint velocities at the old test times divided by $L$. Since $V_{\rm in}$ and $V_{\rm out}$ are fixed, their contributions tend to zero as $L\to\infty$. One large $L$ therefore preserves all the strict overlaps.
+
+Fix such an $L$ and realize the modified cone segment by real motion near $q$ \cite[Lemma~2.2]{burago-ivanov}. In coordinates scaled by $1/\varepsilon$ about $q$, each contact wall has equation
+\[
+ 4a_e\cdot x+\varepsilon\|x_j-x_i\|^2=0.
+\]
+These equations and their normals converge on bounded sets. Simple roots of the contact equations and specular reflection give convergence of each successive collision time, point and velocity. Noncontact pairs stay separated on the bounded segment. Returning to physical space scales time and position by $\varepsilon$ and leaves velocities unchanged. Thus the real endpoint configurations tend to $q$, the velocities tend to the modified cone velocities, and the same strict overlap tests hold.
+
+The regular block and strict tests persist under small changes in the real initial state. Choose regular data in that open set. From separated centres a grazing hit requires a zero discriminant, and a tie of simple hit times is broken by translating a ball belonging to just one of the two pairs along that pair's relative velocity. These first singular encounters form a null set. The regular flow is a local diffeomorphism, so data with a later first singular encounter lie in pullbacks of such null sets at rational times between encounters. The same argument applies backwards, and the general collision bound rules out finite accumulation \cite{burago-ferleger-kononenko}.
+
+By its test time each designated pair has had at least one member collide. Otherwise it would have followed the free flight giving the overlap. A collision can touch at most two of the disjoint pairs in its time direction. This gives the two additional counts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extension}]
+Double the coordinates of Qiu's packing to use radius one. Its backbone is $Y_{-1},X_0,Y_0,X_1,Y_1,\ldots$, with pendant leaves $Z_r$ at $X_r$ and $W_r$ at $Y_r$. Qiu starts at $Y_{-1}$ and lists successive groups $X_r,Z_r,Y_r,W_r$ \cite[Lemma~3]{qiu}. The stars at $X_r$ and $Y_r$ become complete at indices $4r+4$ and $4r+6$, respectively. Thus there are $\lfloor n/4\rfloor$ complete $X_r$ stars and $\lfloor(n-2)/4\rfloor$ complete $Y_r$ stars, for a total of $k=\lfloor n/2\rfloor-1$.
+
+Let $J$ be counterclockwise rotation by $90^\circ$. Prescribe the velocity difference across each backbone edge as $J$ of its displacement, and across each pendant edge as $-J$ of its displacement. These prescriptions agree across shared edges and give $U\in S^\perp$. At a hub, let $r$ point to a backbone neighbour and $w$ to the pendant leaf. The pair of neighbours has displacement $w-r$ and velocity difference $-J(w+r)$. Both are orthogonal to $w+r$, because $\|r\|=\|w\|=2$. Their dot product is $-2\det(r,w)$. A positive determinant therefore gives a free-flight coincidence in the future, and a negative one gives it in the past.
+
+Write $s=\sqrt{1-c^2}$ for Qiu's parameter $0<c\le1/5$. The radius-one displacements to the predecessor, successor, and pendant are
+\[
+\begin{array}{c@{\qquad}ccc}
+ X_r & (0,2) & (2s,-2c) & (-2s,-2c)\\
+ Y_r & (-2s,2c) & (0,-2) & (4cs,2-4c^2).
+\end{array}
+\]
+Taking the determinants of the first two vectors against the third gives $4s,-8cs$ at $X_r$ and $-4s,8cs$ at $Y_r$ \cite[Lemma~3]{qiu}. The future pairs are $(Y_{r-1},Z_r)$ and $(X_{r+1},W_r)$. The past pairs are $(Y_r,Z_r)$ and $(X_r,W_r)$. Within each direction the pairs are disjoint. Apply Lemma~\ref{lem:overlap} to Qiu's regular cone word \cite[\S4]{qiu} to gain $2\lceil k/2\rceil=2\lfloor n/4\rfloor$ collisions.
+\end{proof}
+
+\section{One fewer dimension for stars}\label{sec:stars}
+
+\begin{theorem}\label{thm:dimension}
+For $m\ge2$, an $m$-leaf star with pairwise nonpositive leaf dot products attains $2^m-1$ timed reflections in $\R^{m-1}$. This is the least dimension for attaining that count in this class. For $n\ge4$,
+\[
+ \MaxCol(n,n-2)\ge 2^{n-1}+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Start with one leaf and a single orthogonal reflection. Suppose a $k$-leaf star with independent rays $u_1,\ldots,u_k$ and pairwise nonpositive dot products has a complete regular path with $2^k-1$ hits. Before the first hit, the rates $c_i$ are nonpositive because the backward ray stays in the cone. At least one is negative.
+
+Solve $u_i\cdot z=c_i$ in the span of the old rays and set $u_{k+1}=(z+h)/\|z+h\|$, with $h$ perpendicular to that span. The new leaf stays separated from the others since $u_i\cdot u_{k+1}\le0$. Every contact normal has a private leaf slot, so the normals are independent and the gaps can be prescribed. Start on wall $k+1$ with the old positive gaps and velocity $a=a_{k+1}$. The old rates are now $c_i/\|z+h\|$, which rescales the flight times without changing the old word.
+
+Let $P$ project onto the span of the old contact normals. Only the central slot of $a$ contributes to $Pa$. The unit vector in that slot does not lie in the old span, since a linear combination with all old leaf slots zero must vanish. Thus $\|Pa\|<1$. During reflections in the old walls, $(I-P)V$ stays fixed and $\|PV\|=\|Pa\|$. The rate at the new wall satisfies
+\[
+ a\cdot V \ \ge\ 2-2\|Pa\|^2\ >\ 0.
+\]
+The path follows the rescaled old word while the new gap increases. Reflect it in time and join the two halves at the orthogonal hit $-a\mapsto a$, as in Burago and Ivanov's doubling argument \cite[Lemma~2.3]{burago-ivanov}. This gives a complete regular path with $2^{k+1}-1$ hits. At each insertion up to $k+1=m-1$, take $h\ne0$ in one new spatial dimension to keep the rays independent. At the last insertion take $h=0$. All $m$ rays then lie in $\R^{m-1}$.
+
+Lemma~\ref{lem:star} gives the upper bound. If the negative graph is disconnected, the sum of the separate component bounds is strictly smaller than $2^m-1$. Otherwise consider the Gram matrix $I-A$ from Lemma~\ref{lem:star}. If it is singular, the largest eigenvalue of $A$ is one, so the positive vector $v$ constructed there satisfies $Av=v$. For any $Az=z$, each ratio $z_i/v_i$ is a weighted average of its neighbours' ratios. A maximum propagates along the connected graph. Hence the Gram rank is at least $m-1$ whenever the full count is attained.
+
+For the moving claim, take $m=n-1\ge4$. Among the old leaves choose three independent directions $u_1,u_2,u_3$. Set the central velocity of $U$ to zero and require
+\[
+ U_2-U_1=2(u_1-u_2),\quad U_3-U_1=2(u_3-u_1),\quad U_i\cdot u_i=0\quad (1\le i\le3).
+\]
+These are three independent scalar conditions on $U_1$ after substituting the two differences. Set all other leaf velocities to zero. Then $U\in S^\perp$, free flight overlaps leaves $1,2$ at time $1$, and backward free flight overlaps leaves $1,3$ at time $-1$. Lemma~\ref{lem:overlap} adds two to the star count. At $n=4$ Theorem~\ref{thm:extension} already gives nine.
+\end{proof}
+
+\clearpage
+\section{Short witnesses}\label{sec:witnesses}
+
+\paragraph{Ten collisions for four disks.}
+The following exact decimals specify the initial centres and velocities. The change in disk $D$'s height from the centrally symmetric choice is two thousandths of a radius.
+\begin{center}
+\begin{tabular}{c@{\qquad}r@{\hspace{1.2em}}r@{\qquad}r@{\hspace{1.5em}}r}
+\toprule
+Disk & $x$ & $y$ & $v_x$ & $v_y$\\
+\midrule
+$A$ & $0.839$ & $2.385$ & $-267$ & $-381$\\
+$B$ & $-0.839$ & $-2.385$ & $267$ & $381$\\
+$C$ & $2.804$ & $3.150$ & $-275$ & $-456$\\
+$D$ & $-2.804$ & $-3.148$ & $275$ & $456$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The resulting word is
+\[
+ BD,\ AC,\ AB,\ AC,\ BD,\ AD,\ BC,\ CD,\ BC,\ AD.
+\]
+The interval check in Appendix~\ref{sec:verification} separates all ten times and certifies that the word is complete. The same trajectory embeds in every $\R^d$, $d\ge2$.
+
+\paragraph{A fifteen-reflection star in space.}
+Place four leaves at distance two from a central ball in directions $u_1,\ldots,u_4$. Although the rays are in $\R^3$, the four contact normals are independent. Each has a private leaf slot in $\R^{15}$, so its coefficient in any vanishing linear combination must be zero. Thus the four initial gaps and rates in the cone can be prescribed independently. The following rational directions give a short explicit instance of the dimensional reduction in Theorem~\ref{thm:dimension}.
+
+Use the unit vector
+\[
+ u(a,b)=\frac{(2a,2b,a^2+b^2-1)}{1+a^2+b^2}
+\]
+and let $1000(a,b)$ run through $(21,-360),(874,-2086),(-772,355),(842,883)$ in order. The six pairwise dot products are negative. Start with wall gaps $(0.536,0.0005,0.036,0.428)$ and rates $(-0.872,-0.025,-0.116,-1)$. For a flight, advance each gap at its current rate until the first vanishes, then update the rates by the reflection rule in Section~\ref{sec:limit}. Rational comparisons give the word $232423212324232$, with one wall hit at each time. Lemma~\ref{lem:star} shows that fifteen is sharp among four-leaf stars with pairwise nonpositive dot products.
+
+The moving five-ball witness in Appendix~\ref{sec:verification} has a fifteen-collision star block and four further collisions. For seven balls, collisions 9 through 50 are on the six edges of a contact tree. Both initial configurations span $\R^3$, and each total improves the corresponding planar lower bound by one.
+
+\clearpage
+\appendix
+\section{Certified trajectories}\label{sec:verification}
+
+The accompanying data give each initial state in exact decimal coordinates. For each pair, put $r=x_j-x_i$, $w=v_j-v_i$ and
+\[
+ c=\|r\|^2-4,\qquad b=r\cdot w,\qquad a=\|w\|^2.
+\]
+The clearance in free flight is $at^2+2bt+c$. For a separated approaching pair with $\Delta=b^2-ac>0$, the first hit is at
+\[
+ t=\frac{c}{-b+\sqrt{\Delta}}.
+\]
+This form avoids subtracting nearly equal numbers. At the hit, put $u=r(t)/2$ and $\beta=w\cdot u$. The two velocities change by $+\beta u$ and $-\beta u$, respectively.
+
+The verifier starts with outward enclosures of the exact state. At each step it rules out separating and missing pairs, or encloses their first positive hit times. The selected time interval must lie strictly before all others, and the incoming normal speed must be strictly negative. It advances the centres and reflects the selected pair, which is then separating. Induction proves that each certified step contains exactly one first collision. The check stops with a verdict only when no pair can hit, and it fails if a comparison is undecided. Reversing every initial velocity gives the past word. The replay uses FLINT Arb \cite{johansson} and compares the complete sequence with the stored record.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & $d$ & Qiu's planar count & Certified count & Trajectory ID\\
+\midrule
+4 & 2 & 7 & 10 & \state{compact\_4\_2\_10\_strict}\\
+5 & 2 & 12 & 18 & \state{hv5\_e9}\\
+6 & 2 & 22 & 33 & \state{hv6\_e10}\\
+7 & 2 & 33 & 51 & \state{hv7\_e11}\\
+8 & 2 & 55 & 79 & \state{hv8\_e11}\\
+9 & 2 & 78 & 108 & \state{hv9\_e15}\\
+10 & 2 & 124 & 165 & \state{hv10\_e15}\\
+11 & 2 & 171 & 216 & \state{hv11\_e21}\\
+12 & 2 & 265 & 313 & \state{hv12\_e21}\\
+13 & 2 & 360 & 425 & \state{hv13\_e27}\\
+14 & 2 & 550 & 613 & \state{hv14\_e27}\\
+15 & 2 & 741 & 818 & \state{hv15\_e35}\\
+16 & 2 & 1123 & 1203 & \state{hv16\_e35}\\
+\addlinespace
+5 & 3 & & 19 & \state{star5\_3d\_19}\\
+7 & 3 & & 52 & \state{tree7\_3d\_52}\\
+\bottomrule
+\end{tabular}
+\caption{Moving-ball lower bounds from full trajectory replay. The planar comparison uses the formula in \cite[\S2]{qiu}.}
+\label{tab:bounds}
+\end{table}
+
+For the planar states I searched over the velocity component in $S^\perp$ while holding the cone motion fixed. The sixteen-disk state uses $115{,}000$ bits in the replay. The smaller witnesses need much less. The table compares finitely many sizes. Theorem~\ref{thm:extension} gives an additive improvement for all sizes.
+
+\section*{Data and code}
+
+Run \texttt{python -B verify.py} in the directory with \texttt{trajectories.json}, using Python 3.10 or later and \texttt{python-flint} 0.9.0. The command checks the rational star and prints the verified count of each of the fifteen trajectories in Table~\ref{tab:bounds}.
+
+\clearpage
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the code.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{0.2em}
+\bibitem{pinned} J. S. Athreya, K. Burdzy and M. Duarte, On pinned billiard balls and foldings, \textit{Indiana Univ. Math. J.} 72 (2023), 897--925. \href{https://doi.org/10.1512/IUMJ.2023.72.9350}{doi:10.1512/IUMJ.2023.72.9350}.
+\bibitem{burago-ferleger-kononenko} D. Burago, S. Ferleger and A. Kononenko, Uniform estimates on the number of collisions in semi-dispersing billiards, \textit{Ann. of Math.} 147 (1998), 695--708. \href{https://doi.org/10.2307/120962}{doi:10.2307/120962}.
+\bibitem{burago-ivanov} D. Burago and S. Ivanov, Examples of exponentially many collisions in a hard ball system, \textit{Ergodic Theory Dynam. Systems} 41 (2021), 2754--2769. \href{https://doi.org/10.1017/etds.2020.54}{doi:10.1017/etds.2020.54}.
+\bibitem{burdzy-duarte} K. Burdzy and M. Duarte, A lower bound for the number of elastic collisions, \textit{Comm. Math. Phys.} 372 (2019), 679--711. \href{https://doi.org/10.1007/s00220-019-03399-3}{doi:10.1007/s00220-019-03399-3}.
+\bibitem{bdpinned} K. Burdzy and M. Duarte, Upper bound on the number of collisions of pinned billiard balls, \textit{Illinois J. Math.} 69 (2025), 215--234. \href{https://doi.org/10.1215/00192082-11918965}{doi:10.1215/00192082-11918965}.
+\bibitem{johansson} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \textit{IEEE Trans. Comput.} 66 (2017), 1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
+\bibitem{murphy} T. J. Murphy and E. G. D. Cohen, Maximum number of collisions among identical hard spheres, \textit{J. Stat. Phys.} 71 (1993), 1063--1080. \href{https://doi.org/10.1007/BF01049961}{doi:10.1007/BF01049961}.
+\bibitem{qiu} H. Qiu, Example of exponentially many collisions of identical hard disks in the plane, arXiv preprint, October 2026. \href{https://arxiv.org/pdf/2610.14282v2}{arXiv:2610.14282v2}.
+\end{thebibliography}
+\end{document}
