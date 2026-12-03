@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Hard-ball collisions beyond a single packing
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/ball-collisions
+license: CC-BY-4.0
+keywords:
+- Hard balls
+- pinned billiards
+- tangent cones
+- elastic collisions
+- dynamical systems
+- semi-dispersing billiards
+- geometry
+preferred-citation:
+  type: unpublished
+  title: Hard-ball collisions beyond a single packing
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-11-27'
+  year: 2026
+  doi: 10.5281/zenodo.24597215
+  url: https://doi.org/10.5281/zenodo.24597215
+  notes: Preprint deposited on Zenodo.
