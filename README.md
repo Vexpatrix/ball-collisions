@@ -1,6 +1,6 @@
 # Hard-ball collisions beyond a single packing
 
-**Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980)
+**Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980) · [Research website](https://danielduncanresearch.com/)
 
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24597215.svg)](https://doi.org/10.5281/zenodo.24597215) · [CC BY 4.0](LICENSE)
 
